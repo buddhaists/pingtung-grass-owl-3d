@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>飛閱屏東｜農地生態與友善農業 3D 地景地圖</title>
+<meta name="description" content="跟著草鴞飛越屏東：認識草鴞生態服務給付，以及綠農的家近二十年從農田到餐桌的友善農業歷程。">
+<meta name="theme-color" content="#12242a">
+<meta property="og:title" content="飛閱屏東｜農地生態與友善農業 3D 地景地圖">
+<meta property="og:description" content="跟著草鴞飛越屏東，走過白茅草地、友善農田與餐桌。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/icons/icon-512.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="飛閱屏東">
+<link rel="stylesheet" href="./css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body class="intro">
+<canvas id="gl" aria-label="屏東 3D 地景地圖，可拖曳旋轉與縮放" tabindex="0"></canvas>
+<div id="pins" aria-label="地圖站點"></div>
+
+<header id="brand"><strong>飛閱屏東</strong><span>農地生態與友善農業</span></header>
+
+<nav id="tools" aria-label="地圖工具">
+  <button id="bHome"><svg viewBox="0 0 24 24"><path d="M3 18l6-9 4 5 3-4 5 8zM17 6.5a1.6 1.6 0 1 0 0-.1"/></svg><span>回到全景</span></button>
+  <button id="bNight"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><span>切換日夜</span></button>
+  <button id="bDash"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>儀表板</span></button>
+  <button id="bTask"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.5 9.5l1.5 1.5 3-3M8.5 15.5h7"/></svg><span>學習任務</span></button>
+  <button id="bSound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>聲音設定</span></button>
+  <button id="bHelp"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 2.3M12 17.5v.1M12 3a9 9 0 1 0 .1 0"/></svg><span>操作說明</span></button>
+</nav>
+
+<aside id="sheet" aria-label="站點內容">
+  <button id="sheetT" aria-expanded="true" aria-controls="sheetB"><i id="stN"></i><span><small id="stS"></small><b id="stT"></b></span><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <div id="sheetB"></div>
+</aside>
+
+<section id="talk" role="dialog" aria-label="對話" hidden></section>
+
+<footer id="dock">
+  <p id="sub" hidden><span id="subT"></span></p>
+  <div id="bar">
+    <div class="ctl"><button id="bPrev" aria-label="上一站"><svg viewBox="0 0 24 24"><path d="M18 6l-8 6 8 6zM7 6v12"/></svg></button><button id="bPlay" aria-label="播放導覽"><svg viewBox="0 0 24 24"><path class="p1" d="M8 5l11 7-11 7z"/><path class="p2" d="M8 5v14M16 5v14"/></svg></button><button id="bNext" aria-label="下一站"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM17 6v12"/></svg></button></div>
+    <ol id="route" aria-label="導覽路線"></ol>
+    <button id="bRate" aria-label="朗讀速度">1.0×</button>
+  </div>
+</footer>
+
+<dialog id="modal"><div class="mh"><h2 id="mT"></h2><div class="tabs" id="mTabs" role="tablist"></div><button id="mX" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mB"></div></dialog>
+<div id="toast" role="status"></div><div id="tip" hidden></div>
+
+<div id="intro">
+  <div class="card">
+    <h1><span>飛閱屏東</span>農地生態與友善農業</h1>
+    <p>跟著一隻草鴞飛過高屏溪的白茅草地，看農田怎麼變成棲地，看友善農產怎麼走到餐桌。</p>
+    <div class="go"><button class="btn big" id="goTour" disabled>正在整理田地…</button><button class="btn big ghost" id="goFree" disabled>自己探索</button></div>
+    <p class="hint">導覽約 15 分鐘，有中文語音與字幕，隨時可以暫停或跳站。</p>
+  </div>
+</div>
+<noscript>這個網站需要開啟 JavaScript 才能顯示 3D 地圖。</noscript>
+<script src="./vendor/gsap.min.js"></script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
