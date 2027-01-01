@@ -64,10 +64,10 @@ python -m http.server 8000
 
 再打開 <http://localhost:8000>。
 
-### 更新網站內容
+### 更新網站內容（作者維護用）
 
 - 文字、對話、導覽腳本、題目都在 `js/data.js`。
-- 每次更新後，請把 `sw.js` 第一段的 `ptgo-v1` 改成 `ptgo-v2`，依此類推。否則看過舊版的人會繼續看到離線快取。
+- 每次更新後，請把 `sw.js` 第一段的 `ptgo-v2` 改成 `ptgo-v3`，依此類推。否則看過舊版的人會繼續看到離線快取。
 
 ## 專案結構
 
@@ -120,7 +120,27 @@ Three.js 0.170、Tone.js 15.1、GSAP 3.15、Web Speech API、Service Worker。�
 
 ## 授權
 
-- 本專案的程式碼與原創教學內容採 [MIT License](LICENSE)。
+© 2026–2027 David Kao
+
+整個網站（第三方函式庫除外）採用[創用 CC 姓名標示─非商業性─禁止改作 4.0 國際授權條款（CC BY-NC-ND 4.0）](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant)，全文見 [LICENSE](LICENSE)。
+
+你可以重製、散布、傳輸本著作，但必須：
+
+- **姓名標示**：依下列方式標示作者。
+- **非商業性**：不得為商業目的使用。
+- **禁止改作**：不得散布修改後的版本。
+
+請這樣署名：
+
+> 「飛閱屏東」，David Kao，CC BY-NC-ND 4.0，<https://buddhaists.github.io/pingtung-grass-owl-3d/>
+
+### 第三方函式庫
+
+`vendor/` 內的函式庫不適用上述授權，各依原授權，文件在 `vendor/licenses/`：
+
 - Three.js 與 Tone.js 採 MIT License。
-- GSAP 採 GreenSock 的 [Standard License](https://gsap.com/standard-license)，可免費使用，但不屬於 MIT。
-- 「綠農的家」「彩虹餐廳」等名稱屬於原單位，此處僅作教學說明。本網站不代表任何政府機關或上述單位。
+- GSAP 採 GreenSock 的 [Standard License](https://gsap.com/standard-license)，可免費使用。
+
+### 名稱
+
+「綠農的家」「彩虹餐廳」等名稱屬於原單位，此處僅作教學說明。本網站不代表任何政府機關或上述單位。

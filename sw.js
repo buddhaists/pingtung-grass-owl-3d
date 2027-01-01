@@ -1,5 +1,5 @@
 // 離線快取：更新網站內容後，請把 VERSION 加一，使用者下次開啟就會取得新版
-const VERSION = 'ptgo-v1';
+const VERSION = 'ptgo-v2';
 const FILES = [
   './', './index.html', './manifest.json', './css/style.css',
   './js/main.js', './js/data.js', './js/tour.js', './js/audio.js', './js/panels.js', './js/tasks.js',
